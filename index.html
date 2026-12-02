@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore events, competitions and experiences at our College TechFest." />
+  <title>TECHNOVA 2026 | College TechFest</title>
+  <style>
+    :root {
+      --bg: #080d1b;
+      --panel: #111a2e;
+      --panel2: #15213a;
+      --text: #f4f7ff;
+      --muted: #a8b3c9;
+      --accent: #7c5cff;
+      --accent2: #22d3ee;
+      --line: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,13,27,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.25rem; font-weight: 850; letter-spacing: .08em; }
+    .brand span { color: var(--accent2); }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: .94rem; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta, .btn {
+      display: inline-flex; justify-content: center; align-items: center;
+      border-radius: 999px; padding: 11px 20px; font-weight: 750;
+      background: linear-gradient(100deg, var(--accent), #4b8cff); color: white;
+      border: 0; cursor: pointer; transition: transform .2s, opacity .2s;
+    }
+    .nav-cta:hover, .btn:hover { transform: translateY(-2px); opacity: .93; }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); color: white; padding: 8px 12px; border-radius: 10px; }
+    .hero {
+      min-height: 650px; display: grid; align-items: center; position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 35%, rgba(34,211,238,.16), transparent 27%),
+        radial-gradient(circle at 68% 55%, rgba(124,92,255,.25), transparent 35%);
+    }
+    .hero::before {
+      content: ""; position: absolute; width: 430px; height: 430px; right: 7%; top: 15%;
+      border: 1px solid rgba(124,92,255,.35); border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(124,92,255,.035), 0 0 0 90px rgba(34,211,238,.025);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; padding: 90px 0; }
+    .eyebrow { color: var(--accent2); font-size: .82rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { font-size: clamp(3rem, 8vw, 6.2rem); line-height: .98; letter-spacing: -.06em; margin: 20px 0; }
+    h1 span { background: linear-gradient(90deg, #9d8aff, #48dff0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 590px; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn.secondary { background: transparent; border: 1px solid var(--line); }
+    .hero-note { margin-top: 34px; color: var(--muted); font-size: .9rem; }
+    section { padding: 88px 0; }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 10px 0 14px; }
+    .section-head p { color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: -30px; position: relative; z-index: 2; }
+    .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .stat strong { display: block; font-size: 1.8rem; }
+    .stat span { color: var(--muted); font-size: .9rem; }
+    .events-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .event-card { background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 20px; padding: 26px; min-height: 220px; }
+    .event-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: rgba(124,92,255,.18); font-size: 1.45rem; margin-bottom: 22px; }
+    .event-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .event-card p { color: var(--muted); font-size: .94rem; }
+    .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .about-art {
+      min-height: 330px; border-radius: 26px; border: 1px solid var(--line);
+      background: radial-gradient(circle at 30% 30%, rgba(34,211,238,.3), transparent 30%),
+                  radial-gradient(circle at 70% 70%, rgba(124,92,255,.45), transparent 35%), var(--panel);
+      display: grid; place-items: center; font-size: clamp(4rem, 10vw, 8rem);
+    }
+    .about-copy p { color: var(--muted); margin: 14px 0 24px; }
+    .feature-list { display: grid; gap: 12px; color: #dbe4f6; }
+    .feature-list span::before { content: "✦"; color: var(--accent2); margin-right: 10px; }
+    .cta {
+      text-align: center; border: 1px solid var(--line); border-radius: 28px; padding: 58px 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(124,92,255,.22), transparent 60%), var(--panel);
+    }
+    .cta h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; }
+    .cta p { color: var(--muted); margin: 0 auto 24px; max-width: 580px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .menu-btn { display: inline-block; }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px 5%; background: #0b1223; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .nav-cta { display: none; }
+      .hero { min-height: 570px; }
+      .hero::before { right: -210px; top: 18%; }
+      .stats, .events-grid, .about-wrap { grid-template-columns: 1fr; }
+      .stats { margin-top: 0; padding-top: 20px; }
+      section { padding: 66px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">TECH<span>NOVA</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="login.html">Login / Register</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">College TechFest · 2026</div>
+          <h1>Think. Create.<br><span>Innovate.</span></h1>
+          <p>Step into a space where ideas turn into possibilities. Explore exciting challenges, meet creative minds, and experience technology beyond the classroom.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#events">Explore Events&nbsp; →</a>
+            <a class="btn secondary" href="#about">Discover TechFest</a>
+          </div>
+          <div class="hero-note">A celebration of technology, creativity, and collaboration.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container stats" aria-label="Festival highlights">
+      <div class="stat"><strong>01</strong><span>One platform for every event</span></div>
+      <div class="stat"><strong>∞</strong><span>Ideas waiting to be explored</span></div>
+      <div class="stat"><strong>2026</strong><span>A new chapter of innovation</span></div>
+    </div>
+
+    <section id="about">
+      <div class="container about-wrap">
+        <div class="about-art" aria-hidden="true">⚡</div>
+        <div class="about-copy">
+          <div class="eyebrow">About the festival</div>
+          <h2>More than an event. It's an experience.</h2>
+          <p>College TechFest brings students together to learn, experiment, compete, and share ideas. Whether you enjoy coding, design, problem-solving, or exploring new technologies, there is something here to spark your curiosity.</p>
+          <div class="feature-list">
+            <span>Learn through hands-on experiences</span>
+            <span>Connect with curious and creative people</span>
+            <span>Challenge yourself and showcase your ideas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What's happening</div>
+          <h2>Find your kind of challenge.</h2>
+          <p>Take a look at the event categories planned for the festival. Final event details and registration information can be added here as they are confirmed.</p>
+        </div>
+        <div class="events-grid">
+          <article class="event-card">
+            <div class="event-icon">💻</div>
+            <h3>Code & Build</h3>
+            <p>Put your programming and problem-solving skills to work through coding challenges and build-focused activities.</p>
+          </article>
+          <article class="event-card">
+            <div class="event-icon">🤖</div>
+            <h3>Future Tech</h3>
+            <p>Explore emerging technologies, automation, artificial intelligence, and creative technical ideas.</p>
+          </article>
+          <article class="event-card">
+            <div class="event-icon">🎨</div>
+            <h3>Design & Create</h3>
+            <p>Bring your imagination to life with design challenges, creative thinking, and digital experiences.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <div class="eyebrow">Be part of it</div>
+          <h2>Your next idea starts here.</h2>
+          <p>Get ready to explore, participate, and make the most of the TechFest experience. Sign in to continue to the participant area.</p>
+          <a class="btn" href="login.html">Get Started&nbsp; →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 TECHNOVA · College TechFest</span>
+      <span>Built with creativity, collaboration, and innovation.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
